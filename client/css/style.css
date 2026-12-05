@@ -1,0 +1,114 @@
+/* ============================================================
+   Block Runners — UI styles
+   Asphalt black, sunset orange, cash green, cop red/blue.
+   Anton for big numbers, Barlow Condensed for text.
+   ============================================================ */
+:root { --o: #ff9a3c; --g: #41b04f; --ink: #fff; --bg: #120d0b; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(--ink); font-family: 'Barlow Condensed', system-ui, sans-serif; user-select: none; -webkit-user-select: none; touch-action: none; }
+canvas#gl { display: block; position: fixed; inset: 0; }
+.ol { text-shadow: -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000, 0 3px 6px #000a; }
+.hidden { display: none !important; }
+button { font-family: inherit; }
+button:focus-visible, input:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+#loading { position: fixed; inset: 0; display: grid; place-items: center; font: 400 36px Anton, Impact, sans-serif; z-index: 20; background: var(--bg); }
+
+/* ---------- HUD ---------- */
+#hud { position: fixed; inset: 0; pointer-events: none; }
+#tr { position: absolute; top: max(12px, env(safe-area-inset-top)); right: 16px; text-align: right; font-family: Anton, Impact, sans-serif; }
+#cash { font-size: 34px; color: var(--g); letter-spacing: .02em; }
+#stars { font-size: 28px; letter-spacing: 2px; color: #ffffff30; margin-top: -2px; }
+#stars span.on { color: #fff; }
+#stars.flash span.on { animation: fl .5s steps(2) infinite; }
+@keyframes fl { 50% { color: #ffffff30; } }
+#hp { width: 150px; height: 9px; margin: 4px 0 0 auto; background: #000a; border: 1px solid #0008; }
+#hpfill { height: 100%; width: 100%; background: linear-gradient(90deg, #c8202a, #ff4a4a); }
+#race { position: absolute; top: max(12px, env(safe-area-inset-top)); left: 16px; background: #000a; border-radius: 6px; padding: 8px 14px; font-weight: 700; font-size: 17px; line-height: 1.25; min-width: 132px; }
+#race .p { font-family: Anton, Impact, sans-serif; font-size: 36px; line-height: 1; color: var(--o); }
+#race .p small { font-size: 18px; color: #fffa; }
+#race b { color: var(--o); }
+#radar { position: absolute; left: 18px; bottom: 22px; width: 164px; height: 164px; }
+#spdw { position: absolute; right: 22px; bottom: 22px; text-align: right; }
+#spd { font-family: Anton, Impact, sans-serif; font-size: 52px; line-height: 1; }
+#spdw .u { font-weight: 700; font-size: 15px; color: #fffc; }
+#nbar { width: 150px; height: 7px; background: #0008; border: 1px solid #fff5; margin: 5px 0 0 auto; }
+#nfill { height: 100%; width: 30%; background: linear-gradient(90deg, #2ea8ff, #7ef0ff); }
+#prompt { position: absolute; top: max(14px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); background: #000c; padding: 8px 16px; border-radius: 6px; font-size: 18px; font-weight: 600; white-space: nowrap; }
+#prompt b { color: var(--o); }
+#sub { position: absolute; bottom: 130px; left: 0; right: 0; text-align: center; font-weight: 700; font-size: 24px; opacity: 0; transition: opacity .3s; }
+#sub b { color: var(--o); }
+#big { position: absolute; top: 28%; left: 0; right: 0; text-align: center; font-family: Anton, Impact, sans-serif; font-size: clamp(56px, 15vw, 130px); color: #fff; }
+#big.red { color: #e0262b; }
+#big.gold { color: #ffc93c; }
+#net { position: absolute; left: 196px; bottom: 26px; font-size: 14px; font-weight: 700; color: #fffc; text-shadow: 0 1px 3px #000; }
+#chatlog { position: absolute; left: 16px; top: 40%; width: min(380px, 60vw); font-size: 16px; font-weight: 600; text-shadow: 0 1px 3px #000, 0 0 2px #000; }
+#chatlog .line { margin: 2px 0; transition: opacity 1s; overflow-wrap: anywhere; }
+#chatlog .line b { color: var(--o); }
+#chatlog .line.me b { color: #ffd23f; }
+#chatlog .line.sys { color: #9adfff; }
+#chatlog .line.old { opacity: 0; }
+#topbtns { position: absolute; top: max(12px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); display: none; gap: 8px; pointer-events: auto; }
+#topbtns button { min-height: 40px; padding: 0 14px; border-radius: 8px; border: 2px solid #fff6; background: #0007; color: #fff; font-weight: 700; font-size: 15px; }
+#chatbox { position: fixed; left: 16px; right: 16px; bottom: 210px; max-width: 520px; z-index: 6; }
+#chatIn { width: 100%; font: 600 17px 'Barlow Condensed', sans-serif; padding: 10px 12px; border-radius: 6px; border: 2px solid var(--o); background: #000d; color: #fff; user-select: text; }
+
+/* ---------- menus ---------- */
+.panel { position: fixed; inset: 0; display: grid; place-items: center; background: linear-gradient(180deg, #0000 0%, #0d0806d9 55%, #0d0806 100%); z-index: 5; padding: 20px; overflow: auto; }
+.card { width: min(480px, 100%); text-align: center; }
+.logo { font-family: Anton, Impact, sans-serif; font-size: clamp(58px, 17vw, 104px); line-height: .88; color: #fff; transform: rotate(-3deg); }
+.logo span { display: block; color: var(--o); }
+.sub2 { margin: 14px 0 16px; font-weight: 700; font-size: 19px; color: #ffe2c4; }
+.lbl { display: block; font-weight: 700; font-size: 14px; color: #fffa; margin: 12px 0 6px; letter-spacing: .04em; }
+#nameIn { font: 700 20px 'Barlow Condensed', sans-serif; padding: 8px 12px; width: min(260px, 100%); text-align: center; border-radius: 6px; border: 2px solid #fff4; background: #0009; color: #fff; user-select: text; }
+.btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+.go { font: 400 24px Anton, Impact, sans-serif; padding: 12px 28px; border: 0; border-radius: 6px; background: var(--o); color: #1a0f08; cursor: pointer; }
+.go.alt { background: #fff; }
+.seg { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.seg button { font: 700 16px 'Barlow Condensed', sans-serif; min-height: 40px; padding: 0 14px; border-radius: 6px; border: 2px solid #fff4; background: #0007; color: #fff; cursor: pointer; }
+.seg button.on { border-color: var(--o); background: #ff9a3c33; }
+.seg.sw button { width: 40px; padding: 0; border-radius: 50%; }
+.seg.sw button.on { border-color: #fff; box-shadow: 0 0 0 3px #0008 inset; }
+.help { margin-top: 18px; font-size: 16px; line-height: 1.6; color: #fffd; font-weight: 600; }
+.help b { color: var(--o); }
+
+/* ---------- creator ---------- */
+#creator { position: fixed; top: 0; right: 0; bottom: 0; width: min(430px, 100%); background: #0d0806e8; z-index: 6; display: flex; flex-direction: column; padding: max(14px, env(safe-area-inset-top)) 16px 16px; }
+.crHead { display: flex; justify-content: space-between; align-items: center; font: 400 32px Anton, Impact, sans-serif; }
+.small { font: 700 15px 'Barlow Condensed', sans-serif; min-height: 40px; padding: 0 14px; border-radius: 6px; border: 2px solid #fff4; background: #0007; color: #fff; cursor: pointer; }
+#crBody { flex: 1; overflow-y: auto; margin: 10px 0; padding-right: 4px; touch-action: pan-y; }
+.crRow { margin-bottom: 12px; }
+.crLbl { font-weight: 700; font-size: 14px; color: #fffa; margin-bottom: 5px; letter-spacing: .03em; }
+.crRow .seg { justify-content: flex-start; gap: 6px; }
+.crRow .seg button { min-height: 36px; font-size: 15px; padding: 0 10px; }
+.crRow .seg.sw button { width: 34px; height: 34px; min-height: 34px; }
+@media (max-width: 700px) { #creator { top: 46%; width: 100%; } }
+
+/* ---------- touch controls ---------- */
+#touch { position: fixed; inset: 0; pointer-events: none; z-index: 3; }
+#joy { position: absolute; left: 22px; bottom: 28px; width: 130px; height: 130px; border-radius: 50%; background: #0004; border: 2px solid #fff5; pointer-events: auto; touch-action: none; }
+#knob { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: #fff6; border: 2px solid #fff; }
+.tb { position: absolute; pointer-events: auto; border: 2px solid #ffffff66; background: #0005; color: #fff; font: 700 16px 'Barlow Condensed', sans-serif; border-radius: 50%; width: 74px; height: 74px; touch-action: none; }
+.tb.on { background: #ff9a3c66; border-color: var(--o); }
+.b-a { right: 22px; bottom: 28px; width: 86px; height: 86px; }
+.b-b { right: 118px; bottom: 22px; }
+.b-enter { right: 22px; bottom: 124px; }
+.b-horn { right: 110px; bottom: 108px; width: 62px; height: 62px; font-size: 14px; }
+.tb .car { display: none; }
+body.driving .tb .car { display: inline; }
+body.driving .tb .foot { display: none; }
+
+/* touch layout tweaks */
+body.touch #radar { top: max(12px, env(safe-area-inset-top)); bottom: auto; width: 112px; height: 112px; left: 12px; }
+body.touch #race { top: calc(max(12px, env(safe-area-inset-top)) + 120px); left: 12px; font-size: 15px; min-width: 0; padding: 6px 10px; }
+body.touch #race .p { font-size: 28px; }
+body.touch #spdw { bottom: auto; top: calc(max(12px, env(safe-area-inset-top)) + 96px); right: 16px; }
+body.touch #spd { font-size: 36px; }
+body.touch #cash { font-size: 26px; } body.touch #stars { font-size: 22px; } body.touch #hp { width: 110px; }
+body.touch #net { left: 132px; top: max(16px, env(safe-area-inset-top)); bottom: auto; }
+body.touch #prompt { top: auto; bottom: 200px; font-size: 16px; }
+body.touch #sub { bottom: auto; top: 30%; font-size: 20px; }
+body.touch #topbtns { display: flex; top: auto; bottom: 22px; }
+body.touch #chatlog { top: 150px; font-size: 14px; }
+body.touch #chatbox { bottom: auto; top: 120px; }

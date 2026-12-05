@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Block Runners</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="loading" class="ol">Loading the hood…</div>
+
+<!-- ============ HUD ============ -->
+<div id="hud" class="hidden">
+  <div id="tr">
+    <div id="cash" class="ol">$00000000</div>
+    <div id="stars" class="ol"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+    <div id="hp"><div id="hpfill"></div></div>
+  </div>
+  <div id="race" class="hidden"><div class="p" id="pos">4<small>/4</small></div><div>LAP <b id="lap">1/2</b></div><div id="rtime">0:00.00</div></div>
+  <canvas id="radar"></canvas>
+  <div id="spdw" class="ol hidden"><div id="spd">0</div><div class="u">MPH · NITRO</div><div id="nbar"><div id="nfill"></div></div></div>
+  <div id="prompt" class="hidden"></div>
+  <div id="sub" class="ol"></div>
+  <div id="big" class="ol"></div>
+  <div id="net"></div>
+  <div id="chatlog"></div>
+  <div id="topbtns"><button id="chatBtn">CHAT</button><button id="pauseBtn">MENU</button></div>
+</div>
+<div id="chatbox" class="hidden"><input id="chatIn" maxlength="120" placeholder="Say something… (Enter to send)" autocomplete="off"></div>
+
+<!-- ============ MENU ============ -->
+<div id="menu" class="panel hidden"><div class="card">
+  <div class="logo ol">BLOCK<span>RUNNERS</span></div>
+  <div class="sub2 ol">Open-world hood · steal rides · race · run from the cops · play with friends</div>
+  <label class="lbl ol" for="nameIn">YOUR NAME</label>
+  <input id="nameIn" maxlength="16" autocomplete="off">
+  <div class="btns"><button class="go" id="play">HIT THE STREETS</button><button class="go alt" id="custom">CUSTOMIZE</button></div>
+  <div class="lbl ol">TIME OF DAY</div>
+  <div class="seg" id="tod"><button data-v="day">Day</button><button data-v="sunset">Sunset</button><button data-v="night">Night</button></div>
+  <div class="help ol">
+    <b>WASD</b> move / drive · <b>Mouse</b> look (click the game) · <b>Shift</b> sprint / nitro · <b>Space</b> jump / drift<br>
+    <b>F</b> get in / out (or jack cars) · <b>H</b> horn · <b>Q</b> hop · <b>C</b> hood cam · <b>Enter</b> chat · <b>N</b> time · <b>M</b> mute · <b>Esc</b> menu<br>
+    Drive into the <b>blue marker</b> for a street race. Crash into people and the cops come.
+  </div>
+</div></div>
+
+<!-- ============ CHARACTER CREATOR ============ -->
+<div id="creator" class="hidden">
+  <div class="crHead"><span class="ol">CUSTOMIZE</span><button id="crRandom" class="small">Randomize</button></div>
+  <div id="crBody"></div>
+  <button class="go" id="crDone">DONE</button>
+</div>
+
+<!-- ============ TOUCH CONTROLS ============ -->
+<div id="touch" class="hidden">
+  <div id="joy"><div id="knob"></div></div>
+  <button class="tb b-enter" data-k="enter">ENTER</button>
+  <button class="tb b-a" data-k="a"><span class="foot">JUMP</span><span class="car">DRIFT</span></button>
+  <button class="tb b-b" data-k="b"><span class="foot">SPRINT</span><span class="car">NOS</span></button>
+  <button class="tb b-horn" data-k="horn">HORN</button>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
