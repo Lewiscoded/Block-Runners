@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Block Runners</title>
+<meta name="description" content="Block Runners — a free GTA-style open-world hood game in your browser. Steal rides, street race, run from the cops, play online with friends.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loud, sun-baked, streetwise — the game's own HUD energy
+   IDEA: the page behaves like a crime-sandbox loading screen + its HUD (cash, wanted stars)
+   PICTURE: a hand-drawn sunset hood skyline: palms, power lines, low houses, a muscle car
+   COLOUR and TYPE: asphalt black, sunset orange, cash green, cop red/blue accents; Anton + Barlow Condensed
+   LAYOUT: full-bleed hero scene, then features grid, server steps, controls table, footer */
+:root{color-scheme:dark;--bg:#120d0b;--panel:#1d1512;--ink:#fff6ee;--mut:#d9c3b0;--o:#ff9a3c;--g:#41b04f;--line:#ffffff1f}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 'Barlow Condensed',system-ui,sans-serif;overflow-x:clip}
+a{color:var(--o)}
+h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance}
+.ol{text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000,0 4px 10px #000a}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(40px,6vw,88px) 0}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;min-height:min(92vh,860px);display:flex;flex-direction:column;overflow:hidden;background:#2c2f66}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hud{position:relative;display:flex;justify-content:space-between;align-items:flex-start;padding:18px max(5vw,16px);z-index:2}
+.hud .brand{font-family:Anton,Impact,sans-serif;font-size:22px}
+.hud .brand span{color:var(--o)}
+.cash{font-family:Anton,Impact,sans-serif;font-size:clamp(24px,4vw,34px);color:var(--g);text-align:right;line-height:1}
+.stars{font-size:clamp(20px,3vw,28px);letter-spacing:2px;color:#ffffff40;text-align:right}
+.stars i{font-style:normal;color:#fff;animation:fl 1s steps(2) infinite}
+@keyframes fl{50%{color:#ffffff40}}
+.herotext{position:relative;z-index:2;margin:auto 0 0;padding:0 max(5vw,16px) clamp(36px,7vh,80px);max-width:900px}
+.herotext h1{font-size:clamp(64px,13vw,150px);line-height:.86;transform:rotate(-3deg);transform-origin:left bottom}
+.herotext h1 span{display:block;color:var(--o)}
+.tag{margin-top:20px;font-size:clamp(20px,2.6vw,26px);font-weight:700;max-width:620px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:6px;font:400 22px Anton,Impact,sans-serif;text-decoration:none;color:#1a0f08;background:var(--o)}
+.btn.alt{background:#fff}
+.note{margin-top:12px;font-size:15px;font-weight:600;color:#ffe2c4}
+</style>
+<header class="hero">
+  <svg class="scene" viewBox="0 0 1440 860" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2f66"/><stop offset=".45" stop-color="#c35e7c"/><stop offset=".75" stop-color="#ffb257"/></linearGradient>
+      <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c4"/><stop offset=".6" stop-color="#ffcf6b"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient>
+      <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2326"/><stop offset="1" stop-color="#120d0b"/></linearGradient>
+      <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#120d0b" stop-opacity="0"/><stop offset="1" stop-color="#120d0b" stop-opacity=".92"/></linearGradient>
+      <g id="palm"><path d="M0 0 C4 -60 10 -120 6 -190" stroke="#1d1218" stroke-width="9" fill="none"/>
+        <g fill="#1d1218" transform="translate(6 -190)"><path d="M0 0 C-30 -20 -70 -10 -90 20 C-60 0 -30 0 0 6Z"/><path d="M0 0 C30 -22 72 -12 92 18 C60 -2 30 0 0 6Z"/><path d="M0 0 C-10 -34 -40 -56 -70 -56 C-40 -40 -18 -22 0 4Z"/><path d="M0 0 C12 -34 42 -54 70 -52 C40 -38 18 -20 0 4Z"/><path d="M0 0 C-4 -30 2 -60 14 -76 C6 -50 6 -26 2 4Z"/></g></g>
+      <g id="pole"><rect x="-3" y="-200" width="6" height="200" fill="#1d1218"/><rect x="-28" y="-188" width="56" height="5" fill="#1d1218"/></g>
+    </defs>
+    <rect width="1440" height="860" fill="url(#sky)"/>
+    <circle cx="1040" cy="470" r="170" fill="url(#sun)"/>
+    <circle cx="1040" cy="470" r="78" fill="#ffe7a8"/>
+    <g fill="#7a3a5e" opacity=".55"><path d="M0 560 L180 470 L330 520 L520 430 L700 500 L860 450 L1080 520 L1260 440 L1440 500 V600 H0Z"/></g>
+    <g fill="#4a2340" opacity=".85">
+      <rect x="980" y="300" width="60" height="290"/><rect x="1050" y="250" width="70" height="340"/><rect x="1130" y="330" width="50" height="260"/><rect x="1190" y="280" width="64" height="310"/><rect x="1262" y="350" width="44" height="240"/>
+    </g>
+    <g fill="#ffd27a" opacity=".55">
+      <rect x="1060" y="280" width="8" height="10"/><rect x="1084" y="320" width="8" height="10"/><rect x="1100" y="370" width="8" height="10"/><rect x="1200" y="310" width="8" height="10"/><rect x="1226" y="360" width="8" height="10"/><rect x="996" y="340" width="8" height="10"/>
+    </g>
+    <g fill="#2a1626">
+      <path d="M0 600 H120 V560 L170 530 L220 560 V600 H260 V570 H360 V600 H420 V548 L480 516 L540 548 V600 H600 V575 H700 V600 H760 V556 L816 524 L872 556 V600 H940 V568 H1040 V600 H1120 V552 L1176 520 L1232 552 V600 H1300 V570 H1440 V640 H0Z"/>
+    </g>
+    <g stroke="#1d1218" stroke-width="2" fill="none" opacity=".9">
+      <path d="M-40 455 Q 150 480 340 455 Q 540 480 740 455 Q 940 480 1140 455 Q 1340 480 1540 455"/>
+      <path d="M-40 465 Q 150 492 340 465 Q 540 492 740 465 Q 940 492 1140 465 Q 1340 492 1540 465"/>
+    </g>
+    <use href="#pole" x="340" y="655"/><use href="#pole" x="740" y="655"/><use href="#pole" x="1140" y="655"/>
+    <use href="#palm" x="210" y="640"/><use href="#palm" x="250" y="650" transform="translate(250 650) scale(.8) translate(-250 -650)"/>
+    <use href="#palm" x="900" y="645" transform="translate(900 645) scale(1.15) translate(-900 -645)"/>
+    <use href="#palm" x="1320" y="650"/>
+    <rect y="630" width="1440" height="230" fill="url(#road)"/>
+    <rect y="628" width="1440" height="8" fill="#3a2e2c"/>
+    <g fill="#f0be28" opacity=".85"><rect y="742" width="1440" height="4"/><rect y="750" width="1440" height="4"/></g>
+    <g transform="translate(860 700)">
+      <ellipse cx="120" cy="58" rx="150" ry="10" fill="#000" opacity=".5"/>
+      <path d="M0 40 L10 18 L70 12 L110 -14 L190 -14 L222 10 L262 16 L268 40 Z" fill="#141015"/>
+      <path d="M118 -8 L184 -8 L208 10 L100 10Z" fill="#3a4652"/>
+      <rect x="0" y="26" width="16" height="7" fill="#ff2a2a"/><rect x="0" y="26" width="16" height="7" fill="#ff2a2a" opacity=".6" filter="blur(4px)"/>
+      <circle cx="52" cy="44" r="17" fill="#0b0809"/><circle cx="52" cy="44" r="8" fill="#ffc94a"/>
+      <circle cx="218" cy="44" r="17" fill="#0b0809"/><circle cx="218" cy="44" r="8" fill="#ffc94a"/>
+    </g>
+    <rect width="1440" height="860" fill="url(#fade)"/>
+  </svg>
+  <div class="hud">
+    <div class="brand ol">BLOCK<span>RUNNERS</span></div>
+    <div><div class="cash ol">$00005000</div><div class="stars ol" aria-label="Wanted level two stars"><i>★</i><i>★</i>★★★</div></div>
+  </div>
+  <div class="herotext">
+    <h1 class="ol">BLOCK<span>RUNNERS</span></h1>
+    <p class="tag ol">Steal a ride, run the block, lose the cops. It's a free open-world hood game that runs in your browser, and you can play it with your friends.</p>
+    <div class="cta">
+      <a class="btn" href="client/">Play solo now</a>
+      <a class="btn alt" href="https://github.com/Lewiscoded/Block-Runners">Get the code</a>
+    </div>
+    <p class="note ol">Solo runs right here. For online play, run the server; the steps are below.</p>
+  </div>
+</header>
+
+<style>
+.feat h2{font-size:clamp(34px,5vw,52px)}
+.feat .lead{color:var(--mut);font-size:19px;max-width:640px;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:32px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px}
+.card svg{width:44px;height:44px;display:block;margin-bottom:12px}
+.card h3{font:400 26px Anton,Impact,sans-serif;line-height:1.1}
+.card p{color:var(--mut);margin-top:6px}
+</style>
+<section class="band feat"><div class="wrap">
+  <h2>The whole hood is yours</h2>
+  <p class="lead">There are houses with front yards, corner stores, the projects, a downtown skyline, a basketball court and a gas station. Everything is painted in code, and the same city loads for every player.</p>
+  <div class="grid">
+    <article class="card"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 38V18l9-6 9 6v20z" fill="#ff9a3c"/><path d="M24 38V10h16v28z" fill="#fff"/><path d="M28 15h3v3h-3zm5 0h3v3h-3zm-5 6h3v3h-3zm5 0h3v3h-3z" fill="#120d0b"/></svg><h3>Open world</h3><p>Walk, sprint and jump around the neighbourhood, or drive on the streets, the curbs and the sidewalks. The radar turns with you, just like the real thing.</p></article>
+    <article class="card"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M3 30l4-9 12-2 6-7h10l5 9v9z" fill="#ff9a3c"/><circle cx="12" cy="31" r="5" fill="#fff"/><circle cx="33" cy="31" r="5" fill="#fff"/></svg><h3>Jack any ride</h3><p>Steal parked cars, or stand in front of traffic and pull the driver out. You can choose from muscle cars, lowriders that hop, pickups, sedans and vans.</p></article>
+    <article class="card"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="15" y="4" width="14" height="14" rx="2" fill="#fff"/><path d="M10 20h24v14H10z" fill="#ff9a3c"/><path d="M13 34h7v8h-7zm11 0h7v8h-7z" fill="#fff"/></svg><h3>Make your character</h3><p>Pick your skin, build, hair, hats, tees, hoodies and jackets, plus shades and a gold chain, and choose your colours. Other players see exactly what you picked.</p></article>
+    <article class="card"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 4l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#fff"/><circle cx="8" cy="38" r="4" fill="#e0262b"/><circle cx="36" cy="38" r="4" fill="#3050ff"/></svg><h3>Wanted stars</h3><p>If you hit people or traffic, the cops show up with sirens on. Lose them to drop your stars, or get pinned and you're BUSTED.</p></article>
+    <article class="card"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 4v36" stroke="#fff" stroke-width="3"/><path d="M10 6h26v16H10z" fill="#fff"/><path d="M10 6h6.5v4H10zm13 0h6.5v4H23zm-6.5 4H23v4h-6.5zm13 0H36v4h-6.5zM10 14h6.5v4H10zm13 0h6.5v4H23zm-6.5 4H23v4h-6.5zm13 0H36v4h-6.5z" fill="#120d0b"/></svg><h3>Street races</h3><p>Drive into the blue marker to race three drivers over two laps. You hit the checkpoints in order, but you can take any street between them. Wins pay out cash.</p></article>
+    <article class="card"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="14" cy="14" r="7" fill="#ff9a3c"/><circle cx="30" cy="14" r="7" fill="#fff"/><path d="M3 38c0-8 5-13 11-13s11 5 11 13zm16 0c0-8 5-13 11-13s11 5 11 13z" fill="#ff9a3c" opacity=".9"/></svg><h3>Online with friends</h3><p>Up to 16 players can share one city. You get name tags, chat and horns, and you can see each other's real rides on the street and the radar.</p></article>
+  </div>
+</div></section>
+
+<style>
+.serve{background:#1a1310;border-block:1px solid var(--line)}
+.serve h2{font-size:clamp(34px,5vw,52px)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:28px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
+.step h3{font:400 24px Anton,Impact,sans-serif;color:var(--o)}
+.step p{color:var(--mut);margin:6px 0 12px}
+.code{position:relative}
+pre{overflow-x:auto;background:#0b0807;border:1px solid var(--line);border-radius:8px;padding:14px 14px 14px;font:15px/1.5 ui-monospace,Consolas,monospace;color:#ffe2c4}
+.copy{position:absolute;top:8px;right:8px;min-height:32px;padding:0 12px;border-radius:6px;border:1px solid #fff4;background:#1d1512;color:#fff;font:600 14px 'Barlow Condensed',sans-serif;cursor:pointer}
+.req{margin-top:18px;color:var(--mut)}
+</style>
+<section class="band serve" id="online"><div class="wrap">
+  <h2>Play online with your crew</h2>
+  <div class="steps">
+    <div class="step"><h3>Grab the code</h3><p>You need Node.js 18 or newer. You don't have to install any packages.</p>
+      <div class="code"><pre><code>git clone https://github.com/Lewiscoded/Block-Runners.git
+cd Block-Runners</code></pre><button class="copy" type="button">Copy</button></div></div>
+    <div class="step"><h3>Start the server</h3><p>This serves the game and connects everyone. Then open <b>localhost:3000</b>.</p>
+      <div class="code"><pre><code>npm start</code></pre><button class="copy" type="button">Copy</button></div></div>
+    <div class="step"><h3>Bring your friends</h3><p>On the same Wi-Fi, friends open your PC's local IP. To find it, run <code>ipconfig</code> and look for the IPv4 address. To play over the internet, host the repo on Render as a Web Service, or forward port 3000 on your router.</p>
+      <div class="code"><pre><code>http://192.168.1.23:3000</code></pre><button class="copy" type="button">Copy</button></div></div>
+  </div>
+  <p class="req">Each player runs their own traffic, pedestrians and cops. The players themselves, plus their looks, cars and chat, are synced through the server.</p>
+</div></section>
+
+<style>
+.ctrl h2{font-size:clamp(34px,5vw,52px)}
+table{width:100%;border-collapse:collapse;margin-top:24px;font-size:18px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:700;color:var(--mut)}
+td:first-child{font-weight:700}
+kbd{font:600 15px ui-monospace,Consolas,monospace;background:#0b0807;border:1px solid #fff3;border-radius:4px;padding:1px 6px;white-space:nowrap}
+@media(max-width:600px){table{font-size:16px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut);font-weight:600}}
+</style>
+<section class="band ctrl"><div class="wrap">
+  <h2>Controls</h2>
+  <table class="stack">
+    <thead><tr><th>Action</th><th>Keyboard and mouse</th><th>Phone / tablet</th></tr></thead>
+    <tbody>
+      <tr><td>Move / drive</td><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td><td>Joystick</td></tr>
+      <tr><td>Look around</td><td>Mouse (click the game first)</td><td>Drag the screen</td></tr>
+      <tr><td>Sprint / nitro</td><td><kbd>Shift</kbd></td><td>SPRINT / NOS</td></tr>
+      <tr><td>Jump / drift</td><td><kbd>Space</kbd></td><td>JUMP / DRIFT</td></tr>
+      <tr><td>Get in, out, jack</td><td><kbd>F</kbd></td><td>ENTER</td></tr>
+      <tr><td>Horn · hop</td><td><kbd>H</kbd> · <kbd>Q</kbd></td><td>HORN</td></tr>
+      <tr><td>Chat</td><td><kbd>Enter</kbd></td><td>CHAT</td></tr>
+      <tr><td>Hood cam · time</td><td><kbd>C</kbd> · <kbd>N</kbd></td><td>Menu</td></tr>
+      <tr><td>Menu · customize</td><td><kbd>Esc</kbd></td><td>MENU</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+footer .big{font-size:26px;color:var(--ink)}
+footer .big span{color:var(--o)}
+</style>
+<footer><div class="wrap">
+  <div class="big">BLOCK<span>RUNNERS</span></div>
+  <div>Built with <a href="https://threejs.org">three.js</a> · <a href="https://github.com/Lewiscoded/Block-Runners">Source on GitHub</a> · MIT licence</div>
+</div></footer>
+
+<script>
+{
+  for (const c of document.querySelectorAll('.stack td:not([data-l])')) {
+    let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan;
+    c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || '';
+  }
+  document.querySelectorAll('.copy').forEach((b) => b.addEventListener('click', async () => {
+    const text = b.previousElementSibling.textContent;
+    try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; }
+    catch (e) { b.textContent = 'Select & copy'; }
+    setTimeout(() => (b.textContent = 'Copy'), 1500);
+  }));
+}
+</script>
+</body>
+</html>

@@ -4,6 +4,8 @@ A GTA-style open-world hood game built with **three.js**, with online multiplaye
 
 You can walk around, steal parked cars or jack traffic, run street races, and get chased by the cops. You can also build your own character and hang out with friends in the same city.
 
+**Website:** https://lewiscoded.github.io/Block-Runners/ · **Play solo:** https://lewiscoded.github.io/Block-Runners/client/
+
 ## Run it
 
 You need [Node.js](https://nodejs.org) 18 or newer. The server doesn't use any npm packages.
